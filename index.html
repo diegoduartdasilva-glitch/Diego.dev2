@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DG STORE | Loja de Celulares</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        // ==========================
+        // PRODUTOS
+        // ==========================
+        const produtos = {
+            1: { nome: "iPhone 15 Pro", preco: 7999, img: "imagens/iphone.jpg", desc: "A melhor experiência Apple com desempenho extremo." },
+            2: { nome: "Samsung Galaxy S24", preco: 6499, img: "imagens/galaxys24.jpg", desc: "Tecnologia Samsung com câmera profissional e IA." },
+            3: { nome: "Xiaomi 14", preco: 3899, img: "imagens/x14.jpg", desc: "Desempenho rápido, ótima bateria e custo-benefício." },
+            4: { nome: "Motorola Edge 50", preco: 2999, img: "imagens/motog.jpg", desc: "Design premium e ótima performance pelo preço." }
+        };
+
+        // ==========================
+        // LOCALSTORAGE
+        // ==========================
+        function getCarrinho() {
+            return JSON.parse(localStorage.getItem("carrinho") || "{}");
+        }
+
+        function salvarCarrinho(cart) {
+            localStorage.setItem("carrinho", JSON.stringify(cart));
+            atualizarBadge();
+        }
+
+        function atualizarBadge() {
+            const cart = getCarrinho();
+            const totalItems = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+            document.getElementById("cartCount").innerText = totalItems;
+        }
+
+        // ==========================
+        // AÇÕES DO CARRINHO
+        // ==========================
+        function addCarrinho(id) {
+            let cart = getCarrinho();
+            cart[id] = (cart[id] || 0) + 1;
+            salvarCarrinho(cart);
+            abrirPopup();
+            renderCarrinho();
+        }
+
+        function diminuir(id) {
+            let cart = getCarrinho();
+            if (cart[id] > 1) cart[id]--;
+            else delete cart[id];
+            salvarCarrinho(cart);
+            renderCarrinho();
+        }
+
+        function remover(id) {
+            let cart = getCarrinho();
+            delete cart[id];
+            salvarCarrinho(cart);
+            renderCarrinho();
+        }
+
+        function limparCarrinho() {
+            localStorage.removeItem("carrinho");
+            renderCarrinho();
+            atualizarBadge();
+        }
+
+        // ==========================
+        // POPUP
+        // ==========================
+        function togglePopup() {
+            document.getElementById('cartPopup').classList.toggle('active');
+        }
+
+        function abrirPopup() {
+            document.getElementById('cartPopup').classList.add('active');
+        }
+
+        // ==========================
+        // RENDER CARRINHO
+        // ==========================
+        function renderCarrinho() {
+            const cart = getCarrinho();
+            const tbody = document.getElementById("cartTable");
+            tbody.innerHTML = "";
+            let total = 0;
+
+            for (let id in cart) {
+                const p = produtos[id];
+                const qty = cart[id];
+                const subtotal = p.preco * qty;
+                total += subtotal;
+
+                tbody.innerHTML += `
+            <tr>
+                <td><img src="${p.img}" alt="${p.nome}"> ${p.nome}</td>
+                <td>R$ ${p.preco.toLocaleString('pt-BR')}</td>
+                <td>${qty}</td>
+                <td>R$ ${subtotal.toLocaleString('pt-BR')}</td>
+                <td>
+                    <button class="btn" onclick="addCarrinho(${id})">+</button>
+                    <button class="btn btn-remove" onclick="diminuir(${id})">-</button>
+                    <button class="btn btn-del" onclick="remover(${id})">Remover</button>
+                </td>
+            </tr>`;
+            }
+
+            document.getElementById("cartTotal").innerText = total.toLocaleString("pt-BR");
+        }
+
+        // ==========================
+        // RENDER PRODUTOS
+        // ==========================
+        function renderProdutos() {
+            const container = document.getElementById("produtosList");
+            container.innerHTML = "";
+            for (let id in produtos) {
+                const p = produtos[id];
+                container.innerHTML += `
+            <div class="card">
+                <img src="${p.img}" alt="${p.nome}">
+                <div class="card-content">
+                    <h3>${p.nome}</h3>
+                    <p class="preco">R$ ${p.preco.toLocaleString('pt-BR')}</p>
+                    <p class="desc">${p.desc}</p>
+                    <div class="card-actions">
+                        <button class="btn small" onclick="addCarrinho(${id})">Adicionar ao Carrinho</button>
+                        <a href="https://wa.me/+5583986553209?text=Olá!%20Tenho%20interesse%20no%20produto%20${encodeURIComponent(p.nome)}" target="_blank" class="btn small">Comprar WhatsApp</a>
+                    </div>
+                </div>
+            </div>`;
+            }
+        }
+
+        window.onload = () => {
+            renderProdutos();
+            renderCarrinho();
+            atualizarBadge();
+        };
+    </script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1 class="logo">DG STORE</h1>
+            <nav class="menu">
+                <a href="#inicio">Início</a>
+                <a href="#produtos">Produtos</a>
+                <a href="#contato">Contato</a>
+                <button class="cart-btn" onclick="togglePopup()">🛒 Carrinho (<span id="cartCount">0</span>)</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <h2>💎 Novos Lançamentos 2025</h2>
+                <p class="hero-subtitle">Explore os smartphones mais desejados com <strong>descontos
+                        exclusivos</strong>.</p>
+                <a class="btn primary" href="#produtos">Ver Produtos</a>
+            </div>
+            <div class="hero-image">
+                <img src="imagens/naom_62f6567b81b53.jpg" alt="DG Store Banner">
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <main id="produtos" class="container">
+        <h2 class="section-title">📱 Modelos Disponíveis</h2>
+        <div class="produtos" id="produtosList"></div>
+    </main>
+
+    <!-- POPUP CARRINHO -->
+    <div class="popup" id="cartPopup">
+        <div class="popup-content">
+            <button class="close" onclick="togglePopup()">×</button>
+            <h2>🛒 Seu Carrinho</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Preço</th>
+                        <th>Qtd</th>
+                        <th>Subtotal</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="cartTable"></tbody>
+            </table>
+            <p class="total">Total: R$ <span id="cartTotal">0,00</span></p>
+            <div class="cart-actions">
+                <button class="btn btn-clear" onclick="limparCarrinho()">Limpar Carrinho</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTATO -->
+    <section id="contato">
+        <h2 class="section-title">📞 Entre em Contato</h2>
+        <div class="contact-container">
+            <p>Tem alguma dúvida? Fale conosco:</p>
+            <a href="https://wa.me/83986553209" target="_blank" class="btn">💬 WhatsApp</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 DG STORE - Todos os direitos reservados.</p>
+    </footer>
+
+</body>
+
+</html>

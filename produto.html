@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Produto - DG STORE</title>
+<link rel="stylesheet" href="style.css">
+
+<script>
+// Mesmos produtos do index
+const produtos = {
+    1: { nome: "iPhone 15 Pro", preco: 7999, img: "imagens/iphone.jpg", desc: "Poder extremo com o chip A17 Pro, titânio aeroespacial e câmera profissional de última geração." },
+    2: { nome: "Samsung Galaxy S24", preco: 6499, img: "imagens/galaxys24.jpg", desc: "A nova geração Galaxy com IA integrada, câmera avançada e desempenho premium." },
+    3: { nome: "Xiaomi 14", preco: 3899, img: "imagens/x14.jpg", desc: "Equipado com alta performance, bateria duradoura e câmera Leica para fotos incríveis." },
+    4: { nome: "Motorola Edge 50", preco: 2999, img: "imagens/motog.jpg", desc: "Design premium, carregamento super rápido e tela OLED com cores vibrantes." }
+};
+
+// Extrair ID da URL
+function getID() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get("id");
+}
+
+// Carrinho
+function getCarrinho() {
+    return JSON.parse(localStorage.getItem("carrinho") || "{}");
+}
+
+function salvarCarrinho(cart) {
+    localStorage.setItem("carrinho", JSON.stringify(cart));
+    alert("Produto adicionado ao carrinho!");
+}
+
+// Adicionar ao carrinho
+function addCarrinho(id) {
+    let cart = getCarrinho();
+    cart[id] = (cart[id] || 0) + 1;
+    salvarCarrinho(cart);
+}
+
+// Render do produto
+function renderProduto() {
+    const id = getID();
+    const produto = produtos[id];
+
+    if (!produto) {
+        document.getElementById("produtoArea").innerHTML = "<h2>Produto não encontrado!</h2>";
+        return;
+    }
+
+    document.getElementById("produtoArea").innerHTML = `
+        <div class="produto-detalhes">
+            <img class="produto-img" src="${produto.img}" alt="${produto.nome}">
+            
+            <div class="produto-info">
+                <h1>${produto.nome}</h1>
+                <p class="produto-descricao">${produto.desc}</p>
+                <p class="produto-preco">R$ ${produto.preco.toLocaleString('pt-BR')}</p>
+
+                <button class="btn primary" onclick="addCarrinho(${id})">Adicionar ao Carrinho</button>
+                <a href="index.html" class="btn outline">Voltar</a>
+            </div>
+        </div>
+    `;
+}
+
+window.onload = renderProduto;
+</script>
+
+<style>
+/* ====== ESTILO EXCLUSIVO DESTA PÁGINA ==== */
+.produto-detalhes {
+    display: flex;
+    gap: 30px;
+    padding: 40px;
+    color: white;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Imagem */
+.produto-img {
+    width: 350px;
+    max-width: 100%;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid #00e676;
+}
+
+/* Textos */
+.produto-info { max-width: 480px; }
+.produto-info h1 { font-size: 28px; font-weight: 600; }
+.produto-descricao { font-size: 17px; margin: 12px 0; opacity: .9; }
+.produto-preco { font-size: 24px; font-weight: bold; margin: 18px 0; color: #00e676; }
+
+/* Botões */
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    margin-top: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary {
+    background: #00e676;
+    color: #111;
+    border: none;
+}
+
+.primary:hover { opacity: .8; }
+
+.outline {
+    border: 2px solid #00e676;
+    color: #00e676;
+    margin-left: 8px;
+}
+
+.outline:hover {
+    background: #00e676;
+    color: #111;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    .produto-detalhes {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .produto-img {
+        width: 90%;
+    }
+
+    .produto-info h1 {
+        font-size: 24px;
+    }
+
+    .produto-preco {
+        font-size: 22px;
+    }
+
+    .btn {
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="topo">
+    <div class="container header-content">
+        <h1 class="logo">DG STORE</h1>
+        <nav class="menu">
+            <a href="index.html">Início</a>
+            <a href="index.html#produtos">Produtos</a>
+        </nav>
+    </div>
+</header>
+
+<main class="container" id="produtoArea"></main>
+
+<footer>
+    <p>&copy; 2025 DG STORE - Todos os direitos reservados.</p>
+</footer>
+
+</body>
+</html>

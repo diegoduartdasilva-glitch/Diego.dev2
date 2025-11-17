@@ -1,0 +1,35 @@
+
+<header class="topo">
+    <div class="container header-content">
+        <h1 class="logo">DG STORE</h1>
+        <nav class="menu">
+            <a href="index.php">Início</a>
+            <a href="index.php#produtos">Produtos</a>
+            <a href="#contato">Contato</a>
+            <button class="cart-btn" onclick="togglePopup('cartPopup')">
+                🛒 Carrinho (<?= isset($_SESSION['cart']) ? count($_SESSION['cart']) : 0 ?>)
+            </button>
+            <!-- Botão de Login -->
+            <?php if(!isset($_SESSION['user'])): ?>
+                <a href="login.php" class="btn small login-btn">Login</a>
+            <?php else: ?>
+                <a href="logout.php" class="btn small login-btn">Sair (<?= htmlspecialchars($_SESSION['user']) ?>)</a>
+            <?php endif; ?>
+        </nav>
+    </div>
+</header>
+
+<?php
+// topo.php
+?>
+<header>
+    <div class="container header-content">
+        <div class="logo">StorePremium</div>
+
+        <nav class="menu">
+            <a href="index.php">Início</a>
+            <a href="carrinho.php">Carrinho</a>
+            <a href="#">Contato</a>
+        </nav>
+    </div>
+</header>\\\\\\\\

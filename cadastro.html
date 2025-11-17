@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro - DG STORE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container" style="max-width:400px;margin:80px auto;text-align:center;color:#fff;">
+    <h2>Cadastro DG STORE</h2>
+
+    <p id="msg"></p>
+
+    <form id="formCadastro">
+        <input type="text" id="usuario" placeholder="Usuário" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:none;">
+        <input type="password" id="senha" placeholder="Senha" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:none;">
+        <input type="password" id="senha2" placeholder="Confirmar Senha" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:none;">
+        <button type="submit" class="btn primary" style="width:100%;">Cadastrar</button>
+    </form>
+
+    <p><a href="login.html" style="color:#fff;">Já tem conta? Faça login</a></p>
+    <p><a href="index.html" style="color:#fff;">Voltar à loja</a></p>
+</div>
+
+<script>
+// Recupera usuários do localStorage ou cria vazio
+let usuarios = JSON.parse(localStorage.getItem("usuarios")) || {};
+
+document.getElementById("formCadastro").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const usuario = document.getElementById("usuario").value.trim();
+    const senha = document.getElementById("senha").value.trim();
+    const senha2 = document.getElementById("senha2").value.trim();
+    const msg = document.getElementById("msg");
+
+    // Validações básicas
+    if(!usuario || !senha || !senha2){
+        msg.style.color = "#ff4d4d";
+        msg.textContent = "Preencha todos os campos.";
+        return;
+    }
+
+    if(senha !== senha2){
+        msg.style.color = "#ff4d4d";
+        msg.textContent = "As senhas não coincidem.";
+        return;
+    }
+
+    if(usuarios[usuario]){
+        msg.style.color = "#ff4d4d";
+        msg.textContent = "Usuário já existe.";
+        return;
+    }
+
+    // Salvar usuário
+    usuarios[usuario] = senha; // pode ser criptografado se quiser
+    localStorage.setItem("usuarios", JSON.stringify(usuarios));
+
+    msg.style.color = "#00c853";
+    msg.textContent = "Cadastro realizado com sucesso!";
+
+    // Limpa inputs
+    document.getElementById("usuario").value = "";
+    document.getElementById("senha").value = "";
+    document.getElementById("senha2").value = "";
+
+    // Redireciona após cadastro
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1500);
+});
+</script>
+
+</body>
+</html>

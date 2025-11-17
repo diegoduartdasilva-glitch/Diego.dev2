@@ -1,0 +1,26 @@
+{
+  "1": {
+    "nome": "iPhone 15 Pro",
+    "preco": 7999,
+    "img": "imagens/iphone.jpg",
+    "desc": "Tecnologia de ponta com chip A17 Pro, titânio aeroespacial e câmeras profissionais."
+  },
+  "2": {
+    "nome": "Samsung Galaxy S24",
+    "preco": 6499,
+    "img": "imagens/galaxys24.jpg",
+    "desc": "Tela Dynamic AMOLED 2X de 120Hz, IA integrada e desempenho extremo."
+  },
+  "3": {
+    "nome": "Xiaomi 14",
+    "preco": 3899,
+    "img": "imagens/x14.jpg",
+    "desc": "Com lentes Leica, Snapdragon 8 Gen 3 e bateria de alto desempenho."
+  },
+  "4": {
+    "nome": "Motorola Edge 50",
+    "preco": 2999,
+    "img": "imagens/motog.jpg",
+    "desc": "Design premium, pOLED de 144Hz e carregamento turbo super rápido."
+  }
+}
